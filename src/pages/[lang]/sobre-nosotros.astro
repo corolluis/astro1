@@ -1,0 +1,61 @@
+---
+// src/pages/sobre-nosotros.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const equip = [
+  { nom: "Anna", rol: "Diseñadora", bio: "Apasionada por la interfaz de usuario." },
+  { nom: "Marcos", rol: "Desarrollador", bio: "Experto en Astro i JavaScript." }
+];
+---
+
+<BaseLayout titulo="Sobre Nosotros | Mi Proyesto">
+  <section class="about-container">
+    <h1>Quienes somos?</h1>
+    <p>Bienvenido a nuestra página. Somos un equipo pequeño pero apasionado por la tecnología web moderna.</p>
+
+    <div class="mission">
+      <h2>Nuestra misión</h2>
+      <p>Crear experiencias web ultra rápidas y accesibles para todo el mundo utilizando las Islas de Astro.</p>
+    </div>
+
+    <h2>El Equipo</h2>
+    <div class="team-grid">
+      {equip.map(persona => (
+        <div class="member-card">
+          <h3>{persona.nom}</h3>
+          <span class="role">{persona.rol}</span>
+          <p>{persona.bio}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-container {
+    line-height: 1.6;
+  }
+  .mission {
+    background: #f4f4f4;
+    padding: 1.5rem;
+    border-left: 5px solid orange;
+    margin: 2rem 0;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .member-card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  .role {
+    font-weight: bold;
+    color: orange;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+</style>

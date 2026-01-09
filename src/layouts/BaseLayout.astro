@@ -1,0 +1,48 @@
+---
+// Parte 1: El Frontmatter (JavaScript)
+// Aquí definimos las "props" para que cada página tenga su propio título
+import Navigation from '../components/Navigation.astro'; // 1. Importem
+const { titulo } = Astro.props;
+// src/layouts/BaseLayout.astro
+import { getLangFromUrl } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url);
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <Navigation />
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>© 2026 - Creado con Astro</p>
+    </footer>
+
+    <style>
+      /* Estilos básicos para el layout */
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      nav {
+        display: flex;
+        gap: 1rem;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 1rem;
+      }
+      main {
+        padding: 2rem 0;
+      }
+    </style>
+  </body>
+</html>

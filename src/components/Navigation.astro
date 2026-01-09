@@ -1,0 +1,59 @@
+---
+// src/components/Navigation.astro
+// Podem definir quina és la pàgina actual per destacar l'enllaç
+const currentPath = Astro.url.pathname;
+// src/components/Navigation.astro
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<nav>
+  <ul class="nav-links">
+    <li>
+      <a href={`/${lang}/`}>{t('nav.inici')}</a>
+    </li>
+    <li>
+      <a href={`/${lang}/sobre-nosotros`}>{t('nav.sobre')}</a>
+    </li>
+    <li>
+      <a href="/blog" class={currentPath.includes("/blog") ? "active" : ""}>Blog</a>
+    </li>
+      <div class="lang-selector">
+       <a href="/ca/">CA</a>
+       <a href="/es/">ES</a>
+       <a href="/en/">EN</a>
+      </div>
+  </ul>
+</nav>
+
+<style>
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: orange;
+  }
+
+  /* Estil per a la pàgina on es troba l'usuari */
+  .active {
+    color: orange;
+    border-bottom: 2px solid orange;
+  }
+  .lang-selector { 
+    margin-left: 20px; 
+    border-left: 1px solid #ccc; 
+    padding-left: 10px; }
+</style>

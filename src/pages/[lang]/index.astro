@@ -1,0 +1,76 @@
+---
+// Importamos el layout que acabamos de crear
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import projectesDades from '../../data/projectes.json';
+import { ui } from '../../i18n/ui';
+
+const projectes = [
+  { titol: "Astro Blog", cos: "Un blog creado con Markdown.", enllac: "/blog" },
+  { titol: "Portfolio", cos: "Mis mejores trabajos.", enllac: "/portfolio" },
+  { titol: "Tienda", cos: "Proyesto de e-commerce.", enllac: "/shop" }
+  ];
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'ca' } },
+    { params: { lang: 'es' } },
+    { params: { lang: 'en' } },
+  ];
+  }
+const { lang } = Astro.params
+// Fem el fetch directament aquí. 
+// Astro suporta 'await' de nivell superior automàticament!
+const resposta = await fetch('https://jsonplaceholder.typicode.com/users');
+const usuaris = await resposta.json();
+// Contingut específic per idioma (això podria anar a un fitxer apart)
+const contingut = {
+  ca: { titol: "Benvingut", desc: "Hola al meu lloc web." },
+  es: { titol: "Bienvenido", desc: "Hola a mi sitio web." },
+  en: { titol: "Welcome", desc: "Hello to my website." },
+};
+
+const dades = contingut[lang as keyof typeof contingut];
+---
+
+<BaseLayout titulo="Página de Inicio">
+<h1>{dades.titol}</h1>
+  <p>{dades.desc}</p>
+<h2>Usuaris des de l'API</h2>
+  
+  <button id="miBoton">Haz clic aquí</button>
+<ul class="grid-projectes">
+    {projectes.map(projecte => (
+      <Card 
+        titol={projecte.titol} 
+        cos={projecte.cos} 
+        enllac={projecte.enllac} 
+      />
+      ))}
+</ul>
+<ul class="grid-projectes">
+    {usuaris.map((usuari) => (
+      <Card 
+        titol={usuari.name} 
+        cos={`Treballa a ${usuari.company.name}`} 
+        enllac={`mailto:${usuari.email}`} 
+      />
+    ))}
+  </ul>
+</BaseLayout>
+{projectesDades.map(p => <Card titol={p.titol} cos={p.desc} enllac={p.url} />)}
+
+<script>
+  // Aquí puedes añadir JavaScript que se ejecutará en el navegador
+  const boton = document.getElementById('miBoton');
+  boton?.addEventListener('click', () => {
+    alert('¡Astro es genial!');
+  });
+</script>
+<style>
+  .grid-projectes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    padding: 0;
+  }
+</style>

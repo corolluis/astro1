@@ -1,0 +1,16 @@
+---
+// src/pages/[lang]/[slug].astro
+export function getStaticPaths() {
+  return [
+    // Pàgina Sobre Nosaltres
+    { params: { lang: 'ca', slug: 'sobre-nosaltres' }, props: { titol: 'Sobre Nosaltres' } },
+    { params: { lang: 'es', slug: 'sobre-nosotros' }, props: { titol: 'Sobre Nosotros' } },
+    { params: { lang: 'en', slug: 'about-us' }, props: { titol: 'About Us' } },
+  ];
+}
+
+const { titol } = Astro.props;
+---
+<BaseLayout titulo={titol}>
+  <h1>{titol}</h1>
+  </BaseLayout>

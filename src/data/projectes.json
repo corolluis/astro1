@@ -1,0 +1,12 @@
+[
+  {
+    "titol": "App de Cuina",
+    "desc": "Receptes ràpides.",
+    "url": "#"
+  },
+  {
+    "titol": "Gestor de Tasques",
+    "desc": "Fet amb Astro i React.",
+    "url": "#"
+  }
+]
